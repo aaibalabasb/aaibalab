@@ -159,6 +159,16 @@ const Header = () => {
                 Contact
               </Link>
               <a 
+                href="https://www.amrita.edu/campus/coimbatore/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center justify-between pt-2 border-t border-gray-100 text-gray-700 hover:text-blue-600 font-medium"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <span>Amrita University (Coimbatore)</span>
+                <ExternalLink className="w-4 h-4 text-blue-600" />
+              </a>
+              <a 
                 href="https://www.amridev.com/" 
                 target="_blank" 
                 rel="noopener noreferrer"
@@ -445,7 +455,17 @@ const About = () => (
           {/* About Us Card */}
           <div className="bg-white p-8 rounded-xl shadow-md">
             <p className="text-gray-600 leading-relaxed">
-              The Amrita Artificial Intelligence and Business Analytics Lab (AAIBA LAB) is an initiative from the Amrita School of Business, Coimbatore. The lab's design provides a corporate working environment for students specializing in business analytics. The lab ensures intensive learning on AI and BA technologies through real-time projects, group discussions, training sessions, and guidance from industry experts and the school's alumni.
+              The Amrita Artificial Intelligence and Business Analytics Lab (AAIBA LAB) is an initiative from the Amrita School of Business, Coimbatore, part of{' '}
+              <a
+                href="https://www.amrita.edu/campus/coimbatore/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 font-medium hover:underline inline-flex items-center gap-1"
+              >
+                Amrita University (Coimbatore Campus)
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              . The lab's design provides a corporate working environment for students specializing in business analytics. The lab ensures intensive learning on AI and BA technologies through real-time projects, group discussions, training sessions, and guidance from industry experts and the school's alumni.
               <br></br>
 It focuses on conducting impactful research and addressing real-world challenges in sectors such as micro, small, and medium enterprises (MSMEs), healthcare, clinical testing, and quality control. Currently, the lab offers courses on various fields of business analytics. The lab aims to disseminate its knowledge and research outcomes to the wider community through specialized training programs and broader educational initiatives.
 
@@ -681,8 +701,23 @@ const Contact = () => (
                   <h4 className="font-bold mb-2">Location:</h4>
                 <p className="text-gray-600">
                   AAIBA Lab<br />
-                  Amrita School of Business<br />
-                  Amrita University, Ettimadai,<br />
+                  <a
+                    href="https://www.amrita.edu/school/business/coimbatore/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-blue-600 hover:underline"
+                  >
+                    Amrita School of Business
+                  </a><br />
+                  <a
+                    href="https://www.amrita.edu/campus/coimbatore/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline font-medium inline-flex items-center gap-1"
+                  >
+                    Amrita University
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>, Ettimadai,<br />
                     Coimbatore, Tamil Nadu 641112
                 </p>
               </div>
@@ -1332,27 +1367,101 @@ const App = () => {
   );
   return (
     <Router>
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gray-50 flex flex-col">
         <Header />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/what-we-do" element={<WhatWeDo />} />
-          <Route path="/courses" element={<Courses />} />
-          <Route path="/courses/python" element={<CourseContent course={courseData.python} />} />
-          <Route path="/courses/sql" element={<CourseContent course={courseData.sql} />} />
-          <Route path="/courses/power-bi" element={<CourseContent course={courseData.powerBi} />} />
-          <Route path="/events" element={<Events/>} />
-          <Route path="/events/business-research-fdp" element={<FacultyDevelopmentProgram />} />
-          <Route path="/fdp-2026" element={<FacultyDevelopmentProgram />} />
-          <Route path="/events/fdp" element={<FacultyDevelopmentProgram />} />
-          <Route path="/team" element={<Team />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<div className="p-20 text-center">Page Under Construction</div>} />
-        </Routes>
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/what-we-do" element={<WhatWeDo />} />
+            <Route path="/courses" element={<Courses />} />
+            <Route path="/courses/python" element={<CourseContent course={courseData.python} />} />
+            <Route path="/courses/sql" element={<CourseContent course={courseData.sql} />} />
+            <Route path="/courses/power-bi" element={<CourseContent course={courseData.powerBi} />} />
+            <Route path="/events" element={<Events/>} />
+            <Route path="/events/business-research-fdp" element={<FacultyDevelopmentProgram />} />
+            <Route path="/fdp-2026" element={<FacultyDevelopmentProgram />} />
+            <Route path="/events/fdp" element={<FacultyDevelopmentProgram />} />
+            <Route path="/team" element={<Team />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<div className="p-20 text-center">Page Under Construction</div>} />
+          </Routes>
+        </main>
 
-        {/* Gallery Section */}
-       
+        <footer className="bg-slate-900 text-gray-300 border-t border-slate-800">
+          <div className="max-w-7xl mx-auto px-4 py-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div>
+                <h3 className="text-white text-lg font-bold mb-3">AAIBA Lab</h3>
+                <p className="text-sm text-gray-400 leading-relaxed">
+                  Amrita Artificial Intelligence and Business Analytics Lab — advancing AI and business analytics research, education, and industry collaboration at Amrita School of Business, Coimbatore.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-white text-sm font-semibold uppercase tracking-wider mb-3">Quick Links</h4>
+                <ul className="space-y-2 text-sm">
+                  <li><Link to="/about" className="hover:text-white transition-colors">About</Link></li>
+                  <li><Link to="/what-we-do" className="hover:text-white transition-colors">What We Do</Link></li>
+                  <li><Link to="/team" className="hover:text-white transition-colors">Team</Link></li>
+                  <li><Link to="/events" className="hover:text-white transition-colors">Gallery</Link></li>
+                  <li><Link to="/contact" className="hover:text-white transition-colors">Contact</Link></li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="text-white text-sm font-semibold uppercase tracking-wider mb-3">Affiliations</h4>
+                <ul className="space-y-2.5 text-sm">
+                  <li>
+                    <a
+                      href="https://www.amrita.edu/campus/coimbatore/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-400 hover:text-blue-300 font-medium inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <span>Amrita University (Coimbatore Campus)</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.amrita.edu/school/business/coimbatore/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <span>Amrita School of Business, Coimbatore</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.amridev.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <span>AmriDev</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+              <p>© {new Date().getFullYear()} AAIBA Lab, Amrita School of Business, Coimbatore.</p>
+              <a
+                href="https://www.amrita.edu/campus/coimbatore/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-white transition-colors"
+              >
+                amrita.edu/campus/coimbatore
+              </a>
+            </div>
+          </div>
+        </footer>
       </div>
     </Router>
   );
